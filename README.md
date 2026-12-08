@@ -44,6 +44,7 @@ npm run build
 <!-- commands -->
 * [`sf datakit devops deploy report`](#sf-datakit-devops-deploy-report)
 * [`sf datakit devops deploy start`](#sf-datakit-devops-deploy-start)
+* [`sf datakit devops manifest generate`](#sf-datakit-devops-manifest-generate)
 
 ## `sf datakit devops deploy report`
 
@@ -120,6 +121,50 @@ EXAMPLES
   Deploy and return the result as JSON:
 
     $ sf datakit devops deploy start --developer-name MyDataKit --target-org myOrg --json
+```
+
+## `sf datakit devops manifest generate`
+
+Generate a package.xml manifest from a DevOps Data Kit definition.
+
+```
+USAGE
+  $ sf datakit devops manifest generate -n <value> [--json] [--flags-dir <value>] [-o <value>] [--api-version <value>] [-d <value>]
+    [-x <value>]
+
+FLAGS
+  -d, --output-dir=<value>      Directory to write the manifest file to. Defaults to the current directory.
+  -n, --developer-name=<value>  (required) Developer name of the Data Kit to generate the manifest for.
+  -o, --target-org=<value>      Username or alias of the target org.
+  -x, --manifest-name=<value>   [default: package.xml] Name of the generated manifest file. Defaults to package.xml.
+      --api-version=<value>     Override the api version used for api requests made by this command
+
+GLOBAL FLAGS
+  --flags-dir=<value>  Import flag values from a directory.
+  --json               Format output as json.
+
+DESCRIPTION
+  Generate a package.xml manifest from a DevOps Data Kit definition.
+
+  Calls the Data 360 Connect API to retrieve the manifest for a Data Kit, then writes it as a well-formatted package.xml
+  file.
+
+EXAMPLES
+  Generate a manifest for a Data Kit to the current directory:
+
+    $ sf datakit devops manifest generate --developer-name MyDataKit
+
+  Generate a manifest and write it to a specific directory:
+
+    $ sf datakit devops manifest generate --developer-name MyDataKit --output-dir manifest/
+
+  Generate a manifest with a custom file name:
+
+    $ sf datakit devops manifest generate --developer-name MyDataKit --manifest-name myDataKit.xml
+
+  Generate a manifest from a specific org:
+
+    $ sf datakit devops manifest generate --developer-name MyDataKit --target-org myOrg
 ```
 <!-- commandsstop -->
 
