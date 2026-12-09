@@ -78,7 +78,7 @@ export default class DatakitDevopsManifestGenerate extends SfCommand<DatakitDevo
     }
 
     const outputPath = outputDir ? join(outputDir, manifestName) : manifestName;
-    await fs.promises.writeFile(outputPath, buildPackageXml(manifest), 'utf8');
+    await fs.promises.writeFile(outputPath, buildPackageXml(manifest, connection.version), 'utf8');
 
     this.log(messages.getMessage('success', [manifestName, outputPath]));
 
@@ -90,7 +90,7 @@ function ensureXmlExtension(fileName: string): string {
   return fileName.endsWith('.xml') ? fileName : `${fileName}.xml`;
 }
 
-function buildPackageXml(manifest: ManifestResponse): string {
+function buildPackageXml(manifest: ManifestResponse, apiVersion: string): string {
   const builder = new XMLBuilder({
     format: true,
     indentBy: '    ',
@@ -104,6 +104,7 @@ function buildPackageXml(manifest: ManifestResponse): string {
         members: entry.developerName,
         name: entry.entityName,
       })),
+      version: apiVersion,
     },
   };
 
